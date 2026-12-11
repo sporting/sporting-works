@@ -60,6 +60,17 @@ footer a{color:var(--muted)}
 .diagram{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:28px 0 6px;max-width:740px}
 .diagram svg{width:100%;height:auto;display:block}
 .diagram p{color:var(--muted);font-size:13.5px;margin:10px 2px 0}
+.fhir{margin-top:8px;max-width:740px}
+.fhir .intro{font-size:16.5px;color:#d7dee8}
+.fhir .intro p{margin:0 0 10px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.lesson time{color:var(--accent);font-size:13px;letter-spacing:.08em}
+.lesson h3{margin:4px 0 8px;font-size:18px}
+.lesson p{margin:0 0 10px;color:#d7dee8}
+.lesson pre{background:#0b0e13;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;margin:0}
+.lesson code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe3d8}
+.fhir h2.sec{font-size:22px;margin:30px 0 10px}
+.fhir .plain{color:#d7dee8;margin:0}
 </style>
 </head>
 <body>
@@ -75,7 +86,7 @@ footer a{color:var(--muted)}
         <div><b>20+</b><span>年醫療資訊經驗</span></div>
       </div>
     </header>
-    <nav class="tabs"><button id="tab-works" class="on" onclick="showTab('works')">作品</button><button id="tab-notes" onclick="showTab('notes')">碎念</button></nav>
+    <nav class="tabs"><button id="tab-works" class="on" onclick="showTab('works')">作品</button><button id="tab-fhir" onclick="showTab('fhir')">FHIR</button><button id="tab-notes" onclick="showTab('notes')">碎念</button></nav>
     <div id="works"><div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div></div>
 
@@ -83,6 +94,69 @@ footer a{color:var(--muted)}
       <h2 class="ntitle">碎念</h2>
       <p class="nsub">做東西時想到的，隨手記。原話是我說的，整理是 AI 幫的。</p>
       <div id="notelist"></div>
+    </section>
+
+    <section class="fhir" id="fhir" style="display:none">
+      <h2 class="ntitle">FHIR</h2>
+      <div class="intro">
+        <p>醫療資訊做了 20 多年，HIS 的資料長什麼樣子我很熟。FHIR 倒是從頭學，2026 年 12 月才開始。</p>
+        <p>台灣走的是 TW Core IG 1.0.0，底層是 FHIR R4.0.1，我就照這個版本學。不背術語，每課產出一個真的東西。範本、對照表、查詢寫法，學完就放在這裡累積。寫錯了之後再回來改。</p>
+      </div>
+
+      <h2 class="sec">課程產出</h2>
+
+      <article class="lesson">
+        <time>2026-12-11</time>
+        <h3>課 1：Resource 與 identifier</h3>
+        <p>FHIR 把醫療資料拆成一個個 Resource，Patient 是病人，Encounter 是一次就診，Observation 是檢驗結果。醫院自己的病歷號放 identifier，不放 id。id 是那台 Server 給的編號，換一台就不一樣了。identifier 要連 system 一起寫。這樣才知道，病歷號是哪家醫院發的。</p>
+        <pre><code>{
+  "resourceType": "Patient",
+  "id": "123",
+  "identifier": [
+    {
+      "system": "https://example-hospital.tw/mrn",
+      "value": "A123456"
+    }
+  ],
+  "name": [{ "text": "王小明" }],
+  "birthDate": "1980-01-01"
+}</code></pre>
+      </article>
+
+      <article class="lesson">
+        <time>2026-12-11</time>
+        <h3>課 2：CodeableConcept</h3>
+        <p>代碼單獨看沒意義。院內檢驗碼 GLU 送去別家醫院，對方看不懂。所以院內碼跟 LOINC 一起送，同一件事在 coding 裡寫兩組。對方用 LOINC 認資料，我這邊回頭還查得到院內碼。</p>
+        <pre><code>"code": {
+  "coding": [
+    {
+      "system": "http://loinc.org",
+      "code": "2345-7",
+      "display": "Glucose [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "system": "https://example-hospital.tw/lab-codes",
+      "code": "GLU",
+      "display": "血糖"
+    }
+  ],
+  "text": "血糖"
+}</code></pre>
+      </article>
+
+      <article class="lesson">
+        <time>2026-12-11</time>
+        <h3>課 3：查詢</h3>
+        <p>查詢有點像把 SQL 的 WHERE 寫進 URL。code 後面接 system|code，這叫 token 查詢。想連病人資料一起拿，就加 _include。Server 會把 Patient 一起包進 Bundle，省得再打一次 API。</p>
+        <pre><code>GET /Observation?patient=123&amp;code=http://loinc.org|2345-7
+GET /Observation?patient=123&amp;_include=Observation:subject</code></pre>
+      </article>
+
+      <h2 class="sec">下一課</h2>
+      <p class="plain">Profile 與 TW Core。基礎 FHIR 管得很鬆，TW Core 怎麼把規則收緊，下一課看這個。哪些欄位變必填，哪些代碼只能用指定的那一套，都在這裡。</p>
+
+      <h2 class="sec">FHIR Apps</h2>
+      <p class="plain">題目還在發想，有成品再放上來。現在先把基礎打好，空著就是空著，不灌水。</p>
     </section>
     <footer>GitHub：<a href="https://github.com/sporting">github.com/sporting</a>　Threads：<a href="https://www.threads.com/@shihshih921">@shihshih921</a></footer>
   </div>
@@ -161,7 +235,7 @@ function render(){
 function route(){
  const p=P.find(x=>x.id===location.hash.slice(1));
  const home=document.getElementById("home"),d=document.getElementById("detail");
- if(!p){home.style.display="";d.className="detail";d.innerHTML="";document.title="下班實驗室｜SPORTING WORKS";showTab(location.hash==="#notes"?"notes":"works");return}
+ if(!p){home.style.display="";d.className="detail";d.innerHTML="";document.title="下班實驗室｜SPORTING WORKS";showTab(location.hash==="#notes"?"notes":location.hash==="#fhir"?"fhir":"works");return}
  home.style.display="none";d.className="detail open";document.title=p.name+"｜下班實驗室";
  d.innerHTML=`<button class="back" onclick="location.hash=''">← 回作品清單</button>
   <div class="dhead">${iconHTML(p)}<div><span class="tag">${p.cat}</span><h2>${p.name}</h2><p class="one">${p.one}</p></div></div>
@@ -175,11 +249,14 @@ function route(){
 }
 function showTab(t){
  document.getElementById("works").style.display=t==="works"?"":"none";
+ document.getElementById("fhir").style.display=t==="fhir"?"":"none";
  document.getElementById("notes").style.display=t==="notes"?"":"none";
  document.getElementById("tab-works").className=t==="works"?"on":"";
+ document.getElementById("tab-fhir").className=t==="fhir"?"on":"";
  document.getElementById("tab-notes").className=t==="notes"?"on":"";
- if(location.hash!=="#notes"&&t==="notes")history.replaceState(null,"","#notes");
- if(t==="works"&&location.hash==="#notes")history.replaceState(null,"","#");
+ if(t==="notes"&&location.hash!=="#notes")history.replaceState(null,"","#notes");
+ if(t==="fhir"&&location.hash!=="#fhir")history.replaceState(null,"","#fhir");
+ if(t==="works"&&(location.hash==="#notes"||location.hash==="#fhir"))history.replaceState(null,"","#");
 }
 addEventListener("hashchange",route);render();route();
 </script>
