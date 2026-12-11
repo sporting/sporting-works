@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下班實驗室｜SPORTING WORKS</title>
+<meta name="description" content="醫療資訊 20 多年。下班做的 App、遊戲與自動化系統，公開連結都在這裡。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="下班實驗室｜SPORTING WORKS">
+<meta property="og:description" content="醫療資訊 20 多年。下班做的 App、遊戲與自動化系統，公開連結都在這裡。">
+<meta property="og:image" content="assets/collage.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0e1116;--card:#171c24;--card2:#1e2530;--text:#eef2f7;--muted:#9aa7b8;--accent:#ffb454;--line:#2a3342}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+header{padding:36px 0 4px}.brand{color:var(--accent);letter-spacing:.35em;font-size:13px;font-weight:700;margin:-4px 0 14px}h1{font-size:clamp(30px,6vw,48px);margin:0 0 10px}
+.sub{color:var(--muted);font-size:17px;max-width:680px;margin:0}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:24px 0 4px}
+.stats div b{font-size:26px;display:block;color:var(--accent)}
+.stats div span{color:var(--muted);font-size:13.5px}
+.tabs{display:flex;gap:10px;margin:26px 0 4px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tabs button{background:none;border:none;color:var(--muted);font-size:19px;font-weight:700;padding:8px 6px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--text);border-bottom-color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}
+.filters button{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;cursor:pointer}
+.filters button.on{background:var(--accent);color:#1a1206;border-color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;cursor:pointer;text-align:left;color:var(--text);font:inherit;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tile .icon{width:96px;height:96px;border-radius:24px;object-fit:cover;display:block;margin-bottom:14px;background:var(--card2)}
+.tile .glyph{width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;margin-bottom:14px;color:#10151d}
+.tile h2{font-size:20px;margin:0 0 4px}.tile p{color:var(--muted);margin:0;font-size:14.5px}
+.tag{display:inline-block;font-size:12.5px;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-bottom:10px}
+.detail{display:none}.detail.open{display:block}
+.back{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer;margin:10px 0 24px}
+.dhead{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.dhead .icon{width:120px;height:120px;border-radius:28px;object-fit:cover;background:var(--card2)}
+.dhead .glyph{width:120px;height:120px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;color:#10151d}
+.dhead h2{font-size:34px;margin:0}.dhead .one{color:var(--muted);margin:4px 0 0;font-size:17px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:28px 0 6px}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.shots{align-items:start}.shots img{width:100%;display:block;height:auto;object-fit:contain;background:#0b0e13}
+.shots figcaption{color:var(--muted);font-size:13.5px;padding:9px 14px}
+.body{max-width:740px;margin-top:22px;font-size:16.5px}
+.body h3{margin:28px 0 6px;font-size:18px}
+table.spec{border-collapse:collapse;width:100%;max-width:740px;margin-top:10px;font-size:15px}
+table.spec th,table.spec td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+table.spec th{color:var(--muted);font-weight:600;width:110px;white-space:nowrap}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.links a{background:var(--accent);color:#1a1206;text-decoration:none;font-weight:700;border-radius:12px;padding:11px 22px}
+.links a.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.notes{margin-top:8px}
+.ntitle{font-size:26px;margin:0 0 4px}.nsub{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px;max-width:740px}
+.note time{color:var(--accent);font-size:13px;letter-spacing:.08em}
+.note h3{margin:4px 0 8px;font-size:18px}.note p{margin:0 0 8px;color:#d7dee8}
+footer{color:var(--muted);font-size:14px;margin-top:56px;border-top:1px solid var(--line);padding-top:18px}
+footer a{color:var(--muted)}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:28px 0 6px;max-width:740px}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram p{color:var(--muted);font-size:13.5px;margin:10px 2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="home">
+    <header>
+      <h1>下班實驗室</h1>
+      <p class="brand">SPORTING WORKS</p>
+      <p class="sub">醫療資訊做了 20 多年，HIS、ERP、Oracle DBA、SQL tuning、自動化測試都碰過。最近 AI 工具成熟，我把下班時間拿來做東西。做完就公開，連結都在下面，自己點開看。</p>
+      <div class="stats">
+        <div><b>7</b><span>件作品</span></div>
+        <div><b>5</b><span>件有公開連結</span></div>
+        <div><b>20+</b><span>年醫療資訊經驗</span></div>
+      </div>
+    </header>
+    <nav class="tabs"><button id="tab-works" class="on" onclick="showTab('works')">作品</button><button id="tab-notes" onclick="showTab('notes')">碎念</button></nav>
+    <div id="works"><div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div></div>
+
+    <section class="notes" id="notes" style="display:none">
+      <h2 class="ntitle">碎念</h2>
+      <p class="nsub">做東西時想到的，隨手記。原話是我說的，整理是 AI 幫的。</p>
+      <div id="notelist"></div>
+    </section>
+    <footer>GitHub：<a href="https://github.com/sporting">github.com/sporting</a>　Threads：<a href="https://www.threads.com/@shihshih921">@shihshih921</a></footer>
+  </div>
+  <div class="detail" id="detail"></div>
+</div>
+<script>
+const flow=(steps,note)=>`<div class="diagram"><svg viewBox="0 0 ${steps.length*170-20} 92" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+${steps.map((s,i)=>`<g><rect x="${i*170}" y="14" width="150" height="64" rx="14" fill="#1e2530" stroke="#2a3342"/>
+<text x="${i*170+75}" y="42" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle">${s[0]}</text>
+<text x="${i*170+75}" y="64" fill="#9aa7b8" font-size="12.5" text-anchor="middle">${s[1]}</text></g>
+${i<steps.length-1?`<text x="${i*170+160}" y="52" fill="#9aa7b8" font-size="18" text-anchor="middle">→</text>`:""}`).join("")}
+</svg><p>${note}</p></div>`;
+const P=[
+{id:"shiquan",name:"拾券",cat:"App",icon:"assets/shiquan.png",one:"台灣商品卡，一個 App 收好",
+ diagram:flow([["匯入","掃描、OCR、簡訊"],["票夾","完全離線保存"],["結帳","滑出條碼連刷"]],"使用流程。票夾裡是個人票券，實機畫面不公開。"),
+ body:`<p>超商、超市、餐飲的商品卡和電子票券，收進同一個 App。結帳時滑出條碼就好，不用在各家 App 之間跳來跳去。</p>
+ <p>最在意的是隱私，所以它完全離線。連網路權限都沒申請，卡號和條碼只留在自己手機裡。真的，一個封包都不會出去。</p>
+ <p>匯入方式給了好幾種：相機掃描、截圖批次 OCR、簡訊文字貼上、手動建立。7-ELEVEN 的雙條碼會自動辨識，上下並列顯示，結帳時螢幕自動調亮。換機備份可以加密，用 AES-256-GCM。</p>
+ <p>免費，無廣告，無內購。不上 Google Play，APK 放在 GitHub Releases，自己下載安裝。</p>`,
+ spec:[["平台","Android"],["技術","Kotlin、Room SQLite、本機 ML Kit OCR"],["隱私","100% 離線，未申請網路權限"],["發布","GitHub Releases，Actions 自動打包"],["時間","2026 年 12 月"]],
+ links:[["下載 APK","https://github.com/sporting/taiwan-card-wallet/releases"],["GitHub","https://github.com/sporting/taiwan-card-wallet","ghost"]]},
+{id:"vektor",name:"Vektor 3D",cat:"App",icon:"assets/vektor.png",one:"手機就是三維光學測距儀",
+ shots:[["assets/shot-vektor.png","Vektor 3D 宣傳圖。量距離、量高度、量寬度、測傾角，零廣告、完全離線、免登入。"]],
+ body:`<p>十幾年前我寫過一版，用的是國高中三角函數。這次拿出來讓 AI 重寫，結果數學被升級到我看不懂的程度。</p>
+ <p>打開鏡頭瞄一下，就能量距離、量高度、量兩點寬度。斜率傾角也量得到。畫面會即時顯示誤差估計，數字可不可信，心裡有個底。</p>
+ <p>防手震做了 AUTO 穩定鎖定，手抖到 0.14 度以下才取樣。零廣告，完全離線，免登入。有些功能我自己都不太會用，詳細的看 README 就好。</p>`,
+ spec:[["平台","Android"],["技術","Kotlin、Jetpack Compose、CameraX"],["量測","距離、高度、兩點寬度、斜率傾角、即時誤差估計"],["發布","GitHub 公開 repo"],["時間","原版十幾年前，2026 年 12 月重寫"]],
+ links:[["GitHub","https://github.com/sporting/vektor-3d"]]},
+{id:"spatial",name:"Spatial Layout Studio",cat:"AI 工具",glyph:"3D",color:"#7fd4c1",one:"手機掃一圈，房間變 3D",
+ diagram:flow([["手機掃描","鏡頭 + 姿態感測器"],["AI 重建","房間結構建模"],["3D 佈置","拖家具試擺法"]],"運作流程示意。實機畫面和網址不公開，原因寫在下面。"),
+ body:`<p>拿手機對房間掃一圈，靠鏡頭畫面和手機的姿態感測器，把空間重建成 3D 模型。建好之後可以在裡面拖家具，試不同的擺法。</p>
+ <p>搬家或換家具之前，先在螢幕上排一次。省得搬進去才發現放不下。</p>
+ <p>目前只有我自己在用，網址沒有公開。原因很實際：後端沒有登入和限流，公開了額度馬上被用完。</p>`,
+ spec:[["平台","網頁，手機瀏覽器"],["技術","React、Three.js、Gemini"],["部署","Vercel"],["狀態","自用，未公開"],["時間","2026 年 12 月"]],
+ links:[]},
+{id:"dealradar",name:"Deal Radar 深淵雷達",cat:"AI 工具",icon:"assets/deal-radar.png",one:"優惠情報自己跑，不用人盯",
+ diagram:flow([["巡檢","PTT、Threads、Telegram"],["AI 評分","抽事實、擋假折扣"],["推播","Telegram + 看板"],["回饋","好壞一鍵，調整評分"]],"系統流程。情報來源和評分細節不公開。"),
+ body:`<p>信用卡優惠、折扣碼、標錯價散在 PTT、Threads、Telegram 各處。靠人盯，盯不完。</p>
+ <p>它每 15 分鐘巡一輪，把情報抓回來。AI 抽取事實之後評分，假折扣和灌水原價會被擋下來。值得看的才推播到 Telegram，我按好或壞，系統就照這個回饋調整。</p>
+ <p>2026 年 11 月底上線，跑到現在沒停過。每天早上看它整理好的就夠了。</p>`,
+ spec:[["平台","雲端服務 + Telegram"],["技術","Cloudflare Workers、D1、Gemini"],["頻率","每 15 分鐘巡檢一輪"],["狀態","運作中，自用"],["時間","2026 年 11 月上線"]],
+ links:[]},
+{id:"solitaire",name:"懷舊接龍",cat:"遊戲",icon:"assets/solitaire.png",one:"Windows 95 經典接龍",
+ shots:[["assets/shot-solitaire.png","實機畫面。綠色桌面和牌面都照當年的樣子。"]],
+ body:`<p>小時候電腦課的接龍，連那個綠色桌面都還原了。</p>
+ <p>它同時是拿來驗證 AI 開發流程的作品。從規格到上線，前後不到半天。網頁直接玩，不用安裝。</p>`,
+ spec:[["平台","網頁"],["技術","TypeScript"],["發布","GitHub Pages"],["時間","2026 年 12 月"]],
+ links:[["直接玩","https://sporting.github.io/retro-klondike-solitaire/"],["GitHub","https://github.com/sporting/retro-klondike-solitaire","ghost"]]},
+{id:"snake",name:"PE2 貪食蛇",cat:"遊戲",icon:"assets/snake.png",one:"國中電腦課的懷舊風",
+ shots:[["assets/shot-snake.png","實機畫面。倚天中文那個年代的配色。"]],
+ body:`<p>國中電腦課 PE2 的貪食蛇。那個年代的畫面和手感，我盡量還原。</p>
+ <p>分數接了全球排行榜。玩完可以看自己排第幾。</p>`,
+ spec:[["平台","網頁"],["技術","HTML、Cloudflare Workers + D1 排行榜"],["發布","GitHub Pages"],["時間","2026 年 12 月"]],
+ links:[["直接玩","https://sporting.github.io/pe2-snake/"],["GitHub","https://github.com/sporting/pe2-snake","ghost"]]},
+{id:"minesweeper",name:"踩地雷",cat:"遊戲",icon:"assets/minesweeper.png",one:"經典三難度，加每日挑戰",
+ shots:[["assets/shot-minesweeper.png","實機畫面。盤面會依螢幕大小自己調整。"]],
+ body:`<p>經典踩地雷。三種難度、每日挑戰、本機連勝紀錄。</p>
+ <p>手機和電腦都能玩，盤面會自己調整大小。</p>`,
+ spec:[["平台","網頁"],["技術","React、TypeScript"],["發布","GitHub Pages"],["時間","2026 年 12 月"]],
+ links:[["直接玩","https://sporting.github.io/minesweeper/"],["GitHub","https://github.com/sporting/minesweeper","ghost"]]},
+];
+const NOTES=[
+{date:"2026-12-08",title:"量產之後",body:`<p>這幾天接連做了懷舊接龍、貪食蛇、踩地雷、光學測距儀，還有之前的票夾 App，短時間就量產出來了。</p><p>老實說，做完回頭看，心裡有點複雜。十幾年前自己寫不出來的東西，現在 AI 幫我寫出來了，品質比當年好得多。可是做出來那一刻，又覺得好像沒什麼了不起。</p><p>最近用 Gemini Neon 開發，跟半年前完全是兩個世界，錯誤率低很多。照這樣下去，以後純寫軟體，沒有領域知識、沒有硬體加持、沒有護城河的開發，終將沒落。值錢的會變成知道要做什麼、怎麼做才對的那個判斷。</p>`},
+{date:"2026-12-09",title:"連自己寫的 App 都看不懂",body:`<p>十幾年前寫的 Android App，拿出來讓 AI 重寫。原本用的是國高中三角函數，寫完變成高等數學，我都看不懂了。</p><p>有些功能我自己都不太會用。工具是真的厲害，只是作者本人跟不上。</p>`},
+];
+document.getElementById("notelist").innerHTML=NOTES.map(n=>`<article class="note"><time>${n.date}</time><h3>${n.title}</h3>${n.body}</article>`).join("");
+const cats=["全部",...new Set(P.map(p=>p.cat))];
+let cur="全部";
+const grid=document.getElementById("grid"),filters=document.getElementById("filters");
+const iconHTML=p=>p.icon?`<img class="icon" src="${p.icon}" alt="${p.name} 圖示">`:`<div class="glyph" style="background:${p.color}">${p.glyph}</div>`;
+function render(){
+ filters.innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}" onclick="cur='${c}';render()">${c}</button>`).join("");
+ grid.innerHTML=P.filter(p=>cur==="全部"||p.cat===cur).map(p=>
+  `<button class="tile" onclick="location.hash='${p.id}'"><span class="tag">${p.cat}</span>${iconHTML(p)}<h2>${p.name}</h2><p>${p.one}</p></button>`).join("");
+}
+function route(){
+ const p=P.find(x=>x.id===location.hash.slice(1));
+ const home=document.getElementById("home"),d=document.getElementById("detail");
+ if(!p){home.style.display="";d.className="detail";d.innerHTML="";document.title="下班實驗室｜SPORTING WORKS";showTab(location.hash==="#notes"?"notes":"works");return}
+ home.style.display="none";d.className="detail open";document.title=p.name+"｜下班實驗室";
+ d.innerHTML=`<button class="back" onclick="location.hash=''">← 回作品清單</button>
+  <div class="dhead">${iconHTML(p)}<div><span class="tag">${p.cat}</span><h2>${p.name}</h2><p class="one">${p.one}</p></div></div>
+  ${p.shots?`<div class="shots">${p.shots.map(s=>`<figure><img src="${s[0]}" alt="${p.name} 截圖"><figcaption>${s[1]}</figcaption></figure>`).join("")}</div>`:""}
+  ${p.diagram||""}
+  <div class="body">${p.body}<h3>規格</h3>
+  <table class="spec">${p.spec.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>
+  ${p.links.length?`<div class="links">${p.links.map(l=>`<a class="${l[2]||''}" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div>`:""}
+  </div>`;
+ window.scrollTo(0,0);
+}
+function showTab(t){
+ document.getElementById("works").style.display=t==="works"?"":"none";
+ document.getElementById("notes").style.display=t==="notes"?"":"none";
+ document.getElementById("tab-works").className=t==="works"?"on":"";
+ document.getElementById("tab-notes").className=t==="notes"?"on":"";
+ if(location.hash!=="#notes"&&t==="notes")history.replaceState(null,"","#notes");
+ if(t==="works"&&location.hash==="#notes")history.replaceState(null,"","#");
+}
+addEventListener("hashchange",route);render();route();
+</script>
+</body>
+</html>
