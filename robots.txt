@@ -1,0 +1,21 @@
+# 下班實驗室 SPORTING WORKS
+# 人看門面，AI 看後台。AI 說明書在 /llms.txt
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://sporting-works.vercel.app/sitemap.xml

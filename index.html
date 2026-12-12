@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="下班實驗室｜SPORTING WORKS">
 <meta property="og:description" content="醫療資訊 20 多年。下班做的 App、遊戲與自動化系統，公開連結都在這裡。">
-<meta property="og:image" content="assets/collage.png">
+<meta property="og:image" content="https://sporting-works.vercel.app/assets/collage.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#0e1116;--card:#171c24;--card2:#1e2530;--text:#eef2f7;--muted:#9aa7b8;--accent:#ffb454;--line:#2a3342}
@@ -72,6 +72,46 @@ footer a{color:var(--muted)}
 .fhir h2.sec{font-size:22px;margin:30px 0 10px}
 .fhir .plain{color:#d7dee8;margin:0}
 </style>
+<!-- 放在 index.html 的 </head> 前。人看不到，agent 一讀就懂這站是誰、做了什麼。 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sporting-works.vercel.app/#website",
+      "url": "https://sporting-works.vercel.app/",
+      "name": "下班實驗室 SPORTING WORKS",
+      "inLanguage": "zh-Hant-TW",
+      "description": "醫療資訊 20 多年。下班做的 App、遊戲與自動化系統，公開連結都在這裡。",
+      "author": { "@id": "https://sporting-works.vercel.app/#author" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sporting-works.vercel.app/#author",
+      "name": "Eric Shih",
+      "url": "https://sporting-works.vercel.app/",
+      "sameAs": ["https://github.com/sporting"],
+      "jobTitle": "醫療資訊工程師",
+      "knowsAbout": ["HIS", "HL7 FHIR", "TW Core IG", "Oracle DBA", "自動化"]
+    },
+    {
+      "@type": "ItemList",
+      "name": "作品",
+      "itemListElement": [
+        { "@type": "SoftwareApplication", "position": 1, "name": "拾券", "applicationCategory": "UtilitiesApplication", "description": "台灣商品卡與電子票券錢包，支援 7-ELEVEN、全家、全聯、家樂福，核銷時快速滑出條碼。免費、無廣告。", "url": "https://github.com/sporting/taiwan-card-wallet" },
+        { "@type": "SoftwareApplication", "position": 2, "name": "Vektor 3D", "applicationCategory": "UtilitiesApplication", "description": "用手機相機測距離、高度與寬度的光學測距儀，無廣告、離線可用。", "url": "https://github.com/sporting/vektor-3d" },
+        { "@type": "CreativeWork", "position": 3, "name": "Spatial Layout Studio", "description": "手機相機加 IMU 引導的室內 3D 重建與家具佈局工具。目前自用，未公開連結。" },
+        { "@type": "CreativeWork", "position": 4, "name": "Deal Radar 深淵雷達", "description": "個人優惠情報系統，彙整 PTT、Threads、Telegram 與銀行官網的刷卡優惠與折扣資訊，自動評分推送。未公開連結。" },
+        { "@type": "VideoGame", "position": 5, "name": "懷舊接龍", "description": "Windows 95 風格的 Klondike 接龍，瀏覽器直接玩。" },
+        { "@type": "VideoGame", "position": 6, "name": "PE2 貪食蛇", "description": "復古貪食蛇小遊戲，瀏覽器直接玩。" },
+        { "@type": "VideoGame", "position": 7, "name": "踩地雷", "description": "經典踩地雷，瀏覽器直接玩。" }
+      ]
+    }
+  ]
+}
+</script>
+
 </head>
 <body>
 <div class="wrap">
