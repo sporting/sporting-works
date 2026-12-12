@@ -221,8 +221,9 @@ const P=[
 const NOTES=[
 {date:"2026-12-08",title:"量產之後",body:`<p>這幾天接連做了懷舊接龍、貪食蛇、踩地雷、光學測距儀，還有之前的票夾 App，短時間就量產出來了。</p><p>老實說，做完回頭看，心裡有點複雜。十幾年前自己寫不出來的東西，現在 AI 幫我寫出來了，品質比當年好得多。可是做出來那一刻，又覺得好像沒什麼了不起。</p><p>最近用 Gemini Neon 開發，跟半年前完全是兩個世界，錯誤率低很多。照這樣下去，以後純寫軟體，沒有領域知識、沒有硬體加持、沒有護城河的開發，終將沒落。值錢的會變成知道要做什麼、怎麼做才對的那個判斷。</p>`},
 {date:"2026-12-09",title:"連自己寫的 App 都看不懂",body:`<p>十幾年前寫的 Android App，拿出來讓 AI 重寫。原本用的是國高中三角函數，寫完變成高等數學，我都看不懂了。</p><p>有些功能我自己都不太會用。工具是真的厲害，只是作者本人跟不上。</p>`},
+{date:"2026-12-12",title:"滑脆滑到有點悶",body:`<p>早上滑脆，越滑越悶。</p><p>AI 回文、AI 開發、AI 創文，真的越來越多了。有些一眼就看得出來，有些要看第二遍才發現，喔，這也是 AI 寫的。</p><p>講白了，我自己也在用。昨晚下班實驗室才上線，網站是 AI 幫忙做的，介紹文也是它先寫，我看過就發了。所以我也不是站在旁邊罵的人。</p><p>只是滑久了會想，文章有人寫，程式有人寫，連回覆都有人回。那到底還剩下什麼，是非得人來做的？</p><p>人類的價值好像越來越少。想不出答案，先記下來。</p>`},
 ];
-document.getElementById("notelist").innerHTML=NOTES.map(n=>`<article class="note"><time>${n.date}</time><h3>${n.title}</h3>${n.body}</article>`).join("");
+document.getElementById("notelist").innerHTML=[...NOTES].reverse().map(n=>`<article class="note"><time>${n.date}</time><h3>${n.title}</h3>${n.body}</article>`).join("");
 const cats=["全部",...new Set(P.map(p=>p.cat))];
 let cur="全部";
 const grid=document.getElementById("grid"),filters=document.getElementById("filters");
