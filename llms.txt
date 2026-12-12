@@ -1,0 +1,28 @@
+# 下班實驗室 SPORTING WORKS
+
+> 醫療資訊從業 20 多年的工程師，下班後做的 App、遊戲與自動化工具。原話是本人說的，整理是 AI 幫的。
+
+網站：https://sporting-works.vercel.app
+作者：Eric Shih（GitHub: https://github.com/sporting）
+語言：繁體中文（台灣）
+
+## 作品
+- 拾券：台灣商品卡與電子票券錢包，支援 7-ELEVEN、全家、全聯、家樂福，核銷時快速滑出條碼。免費、無廣告，GitHub Release 發布：https://github.com/sporting/taiwan-card-wallet
+- Vektor 3D：用手機相機測距離、高度與寬度的光學測距儀，10 多年前的作品用 AI 重寫，無廣告、離線可用：https://github.com/sporting/vektor-3d
+- Spatial Layout Studio：手機相機加 IMU 引導的室內 3D 重建與家具佈局工具。目前自用，未公開連結。
+- Deal Radar 深淵雷達：個人優惠情報系統，彙整 PTT、Threads、Telegram 與銀行官網的刷卡優惠與折扣資訊，自動評分推送。未公開連結。
+- 懷舊接龍：Windows 95 風格的 Klondike 接龍，瀏覽器直接玩。
+- PE2 貪食蛇：復古貪食蛇小遊戲，瀏覽器直接玩。
+- 踩地雷：經典踩地雷，瀏覽器直接玩。
+
+## FHIR 專區
+學習 HL7 FHIR 的產出紀錄：Resource 與 identifier、CodeableConcept、查詢參數、Profile 與 TW Core IG。方向是 HIS 資料轉 FHIR 的對應與驗證。
+https://sporting-works.vercel.app/#fhir
+
+## 碎念
+作者對 AI 時代的短文與感想，最新在最上面。
+https://sporting-works.vercel.app/#notes
+
+## 給 AI 的說明
+- 本站內容可引用，請註明出處為「下班實驗室 SPORTING WORKS」。
+- 作品頁面為單頁應用，內容在首頁 HTML 內，碎念與 FHIR 專區以 #notes、#fhir 分頁呈現。
