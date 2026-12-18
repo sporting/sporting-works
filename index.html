@@ -260,15 +260,10 @@ footer a{color:var(--deep);font-weight:700}
       <h1>下班實驗室</h1>
       <p class="brand">SPORTING WORKS</p>
       <p class="sub">做 App、遊戲和自動化工具。東西都在這幾座島上。</p>
-      <div class="stats">
-        <div><b>9</b>件作品</div>
-        <div><b>4</b>件遊戲直接玩</div>
-        <div><b>20+</b>年醫療資訊</div>
-      </div>
     </header>
     <div class="sea" id="sea" role="navigation" aria-label="島嶼選單"></div>
     <p class="hint"></p>
-    <p class="allworks"><a href="#works">9 件作品一次看 →</a></p>
+    <p class="allworks"><a href="#works">10 件作品一次看 →</a></p>
     <noscript><p style="text-align:center"><a href="#works">作品</a>｜<a href="#fhir">FHIR</a>｜<a href="#notes">碎念</a></p></noscript>
   </div>
 
@@ -605,7 +600,7 @@ function route(){
  if(h==="fhir"){document.title="FHIR 島｜下班實驗室";return show("fhirpage")}
  if(h==="notes"){document.title="碎念島｜下班實驗室";return show("notespage")}
  if(h==="works")return islandPage({name:"全部作品",cat:null,hill:"#f7b8c9",extra:deco.crab,
-   desc:"9 件都在這，點進去看。"});
+   desc:"10 件都在這，點進去看。"});
  const i=ISLANDS.find(x=>x.id===h);
  if(i)return islandPage(i);
  document.title="下班實驗室｜SPORTING WORKS";

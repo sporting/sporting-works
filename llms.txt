@@ -1,6 +1,6 @@
 # 下班實驗室 SPORTING WORKS
 
-> 醫療資訊從業 20 多年的工程師，下班後做的 App、遊戲與自動化工具。原話是本人說的，整理是 AI 幫的。
+> 做 App、遊戲和自動化工具。東西散在幾座島上，點一座進去逛。原話是本人說的，整理是 AI 幫的。
 
 網站：https://sporting-works.vercel.app
 作者：Eric Shih（GitHub: https://github.com/sporting）
@@ -14,6 +14,9 @@
 - 懷舊接龍：Windows 95 風格的 Klondike 接龍，瀏覽器直接玩。
 - PE2 貪食蛇：復古貪食蛇小遊戲，瀏覽器直接玩。
 - 踩地雷：經典踩地雷，瀏覽器直接玩。
+- 霧原守護者：守晶核、不傷幻獸的 2D 塔防，撐完 10 波勝利，瀏覽器直接玩：https://sporting.github.io/mistfield-guardians/
+- 迷霧航圖：AI 仿製世界迷霧的探索 App，自己用，不開放下載，連結只導向原版世界迷霧。
+- 哆啦 LINE 家庭助理：把 Muse 本人橋進家庭 LINE 群組，官方帳號 API、佇列加巡邏喚醒、記憶隔離。private repo，未公開連結。
 
 ## FHIR 專區
 學習 HL7 FHIR 的產出紀錄：Resource 與 identifier、CodeableConcept、查詢參數、Profile 與 TW Core IG。方向是 HIS 資料轉 FHIR 的對應與驗證。
